@@ -1,0 +1,9 @@
+{
+  "id": "soundalot",
+  "name": "Soundalot",
+  "version": "0.1",
+  "entry": "plugin.py",
+  "description": "Soundboard: Chatbefehle, Kanalpunkte und Stream Deck spielen Sounds auf dem Gaming-PC (Spiel-Voicechat, Stream, Headset).",
+  "description_de": "Soundboard: Chatbefehle, Kanalpunkte und Stream Deck spielen Sounds auf dem Gaming-PC (Spiel-Voicechat, Stream, Headset).",
+  "description_en": "Soundboard: chat commands, channel points and Stream Deck play sounds on the gaming PC (game voice chat, stream, headset)."
+}

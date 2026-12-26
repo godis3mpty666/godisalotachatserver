@@ -1,0 +1,9 @@
+{
+  "id": "botis3mpty",
+  "name": "botis3mpty",
+  "version": "1.0",
+  "entry": "plugin.py",
+  "description": "TikTok-Kommentarassistent (Machbarkeitstest): offizielle TikTok-Anmeldung, verfuegbare Werkzeuge pruefen, Markierungen nur lesen.",
+  "description_de": "TikTok-Kommentarassistent (Machbarkeitstest): offizielle TikTok-Anmeldung, verfuegbare Werkzeuge pruefen, Markierungen nur lesen.",
+  "description_en": "TikTok comment assistant (feasibility test): official TikTok sign-in, check available tools, read mentions only."
+}

@@ -1,0 +1,139 @@
+{
+  "version": "0.11",
+  "platform": "spotify",
+  "title": {
+    "de": "Spotify verbinden",
+    "en": "Connect Spotify"
+  },
+  "_hinweis": "Vorlage/Dokumentation. Umgesetzt in core/host/static/js/app.js (showSpotify). Bausteine je Schritt: start (Statusbanner + Checkliste + Sprung), action (Button), copies (Kopierfelder), redirect (Redirect URI mit Kopieren), credentials (Felder mit Formatpruefung), connect (Zusammenfassung + Speichern & Verbinden + Erfolgspruefung), tip (info/warn). Englische Begriffe der Fremdseite (z. B. Add, Settings) bleiben auch im deutschen Text englisch.",
+  "steps": [
+    {
+      "key": "start",
+      "title": {
+        "de": "Bevor du startest",
+        "en": "Before you start"
+      },
+      "text": {
+        "de": "Du legst bei Spotify eine eigene kleine App an. godisalotachat nutzt sie, um den aktuellen Song zu lesen und Songwünsche abzuspielen. Dauer: etwa 3 Minuten.",
+        "en": "You create your own small app at Spotify. godisalotachat uses it to read the current song and play song requests. Takes about 3 minutes."
+      },
+      "start": true
+    },
+    {
+      "key": "dashboard",
+      "title": {
+        "de": "Developer Dashboard öffnen",
+        "en": "Open the Developer Dashboard"
+      },
+      "text": {
+        "de": "Öffne das Spotify Developer Dashboard, melde dich mit deinem Spotify-Konto an und klicke oben rechts auf „Create app“.",
+        "en": "Open the Spotify Developer Dashboard, sign in with your Spotify account and click “Create app” in the top right."
+      },
+      "action": "dashboard"
+    },
+    {
+      "key": "name",
+      "title": {
+        "de": "App-Name und Beschreibung",
+        "en": "App name and description"
+      },
+      "text": {
+        "de": "Trage einen App-Namen und eine kurze Beschreibung ein. Beides siehst nur du – übernimm einfach die Vorschläge. „Website“ kannst du leer lassen.",
+        "en": "Enter an app name and a short description. Only you will see them – just use the suggestions. You can leave “Website” empty."
+      },
+      "image": "assets/spotify/v2_02_create_app_name.png",
+      "copies": [
+        [
+          "App name",
+          "godisalotachat"
+        ],
+        [
+          "App description",
+          "Stream chat, song requests and overlay integration"
+        ]
+      ]
+    },
+    {
+      "key": "redirect",
+      "title": {
+        "de": "Redirect URI eintragen",
+        "en": "Add the Redirect URI"
+      },
+      "text": {
+        "de": "Kopiere die Redirect URI unten, füge sie im selben Formular bei „Redirect URIs“ ein und klicke auf „Add“. Sie muss Zeichen für Zeichen übereinstimmen.",
+        "en": "Copy the Redirect URI below, paste it into “Redirect URIs” in the same form and click “Add”. It must match character for character."
+      },
+      "image": "assets/spotify/v2_03_create_app_redirect.png",
+      "redirect": true,
+      "tip": {
+        "kind": "info",
+        "de": "Steht dort schon eine andere Adresse (z. B. 127.0.0.1), lösche sie nicht – füge diese einfach zusätzlich hinzu.",
+        "en": "If another address is already listed (e.g. 127.0.0.1), keep it – simply add this one as well."
+      }
+    },
+    {
+      "key": "create",
+      "title": {
+        "de": "Web API wählen und speichern",
+        "en": "Select Web API and save"
+      },
+      "text": {
+        "de": "Setze bei „Which API/SDKs are you planning to use?“ den Haken bei „Web API“, bestätige die Nutzungsbedingungen und klicke auf „Save“.",
+        "en": "Under “Which API/SDKs are you planning to use?” tick “Web API”, accept the terms and click “Save”."
+      },
+      "image": "assets/spotify/v2_04_create_app_webapi_save.png"
+    },
+    {
+      "key": "settings",
+      "title": {
+        "de": "App-Settings öffnen",
+        "en": "Open app settings"
+      },
+      "text": {
+        "de": "Nach dem Speichern landest du auf der Übersicht deiner App. Klicke oben rechts auf „Settings“.",
+        "en": "After saving you land on your app’s overview. Click “Settings” in the top right."
+      },
+      "image": "assets/spotify/v2_05_app_settings_button.png"
+    },
+    {
+      "key": "credentials",
+      "title": {
+        "de": "Client ID und Secret kopieren",
+        "en": "Copy Client ID and Secret"
+      },
+      "text": {
+        "de": "Unter „Basic Information“ steht die Client ID – kopiere sie. Klicke dann auf „View client secret“ und kopiere auch das Secret. Füge beides hier ein.",
+        "en": "Under “Basic Information” you’ll find the Client ID – copy it. Then click “View client secret” and copy the secret too. Paste both here."
+      },
+      "image": "assets/spotify/v2_06_settings_client_id_secret.png",
+      "credentials": true,
+      "tip": {
+        "kind": "info",
+        "de": "Das Secret ist wie ein Passwort: nicht im Stream zeigen. Es wird nur auf deinem Server gespeichert.",
+        "en": "The secret is like a password: don’t show it on stream. It is only stored on your server."
+      }
+    },
+    {
+      "key": "connect",
+      "title": {
+        "de": "Speichern und verbinden",
+        "en": "Save and connect"
+      },
+      "text": {
+        "de": "Prüfe die Übersicht und klicke auf „Speichern & verbinden“. Es öffnet sich die Spotify-Anmeldung – bestätige dort den Zugriff mit dem Konto, das die App angelegt hat.",
+        "en": "Check the summary and click “Save & connect”. The Spotify sign-in opens – confirm access there with the account that created the app."
+      },
+      "image": {
+        "de": "assets/spotify/v2_07_godisalotachat_connect_de.png",
+        "en": "assets/spotify/v2_07_godisalotachat_connect_en.png"
+      },
+      "connect": true,
+      "tip": {
+        "kind": "warn",
+        "de": "Spotify erlaubt neuen Apps im Entwicklungsmodus den Zugriff nur, wenn der App-Besitzer Spotify Premium hat. Meldest du dich mit einem anderen Konto an, trage es in der App unter „User Management“ ein.",
+        "en": "In development mode Spotify only grants new apps access if the app owner has Spotify Premium. If you sign in with a different account, add it in the app under “User Management”."
+      }
+    }
+  ],
+  "_bilder": "Bilder: offizielle Screenshots aus der Spotify-Entwicklerdoku (developer.spotify.com/documentation/web-api/concepts/apps, CDN developer-assets.spotifycdn.com) zugeschnitten als v2_*.png; letzter Schritt = eigene Plattformen-Karte (DE/EN). Markierungen sind HTML-Overlays: marks=[{x,y,w,h in Prozent, de, en, pos: top|bottom|side}]. Fuer Schritt 'dashboard' gibt es kein offizielles Bild."
+}

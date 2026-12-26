@@ -1,0 +1,17 @@
+# Runtime data: tokens, passwords, cookies, personal data. Never commit.
+app/data/*
+!app/data/__init__.py
+!app/data/paths.py
+.env
+*.env
+*.pem
+*.key
+*.log
+*.db
+*.sqlite*
+*.bak*
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/

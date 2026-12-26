@@ -1,0 +1,9 @@
+{
+  "id": "leekmates",
+  "name": "Leekmates",
+  "version": "0.1",
+  "entry": "plugin.py",
+  "description": "Lauch-Haustiere: Mit !leek bekommt jeder einen eigenen Lauch, gießt, füttert, trainiert und pflegt ihn. Geheime Werte, Animation über w3bbrows3r.",
+  "description_de": "Lauch-Haustiere: Mit !leek bekommt jeder einen eigenen Lauch, gießt, füttert, trainiert und pflegt ihn. Geheime Werte, Animation über w3bbrows3r.",
+  "description_en": "Leek pets: !leek gives everyone a leek of their own to water, feed, train and care for. Secret stats, animation via w3bbrows3r."
+}

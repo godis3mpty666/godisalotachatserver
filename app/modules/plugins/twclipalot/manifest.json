@@ -1,0 +1,9 @@
+{
+  "id": "twclipalot",
+  "name": "TWClipalot",
+  "version": "0.1",
+  "entry": "plugin.py",
+  "description": "Twitch-Clips per Stream-Deck-Knopf: Clip auf Twitch erstellen und den Link in den Twitch-Chat und an Discord senden.",
+  "description_de": "Twitch-Clips per Stream-Deck-Knopf: Clip auf Twitch erstellen und den Link in den Twitch-Chat und an Discord senden.",
+  "description_en": "Twitch clips from a Stream Deck button: create the clip on Twitch and post the link to Twitch chat and Discord."
+}

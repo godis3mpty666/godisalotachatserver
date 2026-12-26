@@ -1,0 +1,10 @@
+{
+  "name": "godisAutoPromo",
+  "short_name": "AutoPromo",
+  "start_url": "phone",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#070914",
+  "theme_color": "#070914",
+  "icons": [{"src": "../static/img/app.png", "sizes": "256x256", "type": "image/png"}]
+}

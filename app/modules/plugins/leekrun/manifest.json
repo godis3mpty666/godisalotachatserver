@@ -1,0 +1,9 @@
+{
+  "id": "leekrun",
+  "name": "Leek Run",
+  "version": "0.1",
+  "entry": "plugin.py",
+  "description": "Lauchrennen: !leekrun öffnet das Rennen, mit !join läuft jeder mit. Hindernisse, Stolperer und Chaos, Animation über w3bbrows3r.",
+  "description_de": "Lauchrennen: !leekrun öffnet das Rennen, mit !join läuft jeder mit. Hindernisse, Stolperer und Chaos, Animation über w3bbrows3r.",
+  "description_en": "Leek race: !leekrun opens the gates, everyone runs along with !join. Obstacles, stumbles and chaos, animation via w3bbrows3r."
+}

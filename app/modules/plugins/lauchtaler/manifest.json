@@ -1,0 +1,9 @@
+{
+  "id": "lauchtaler",
+  "name": "Lauchtaler",
+  "version": "0.1",
+  "entry": "plugin.py",
+  "description": "Punktesystem für alle Chatspiele: Startguthaben, Punkte pro Nachricht, Kosten und Gewinne. Bleibt dauerhaft gespeichert.",
+  "description_de": "Punktesystem für alle Chatspiele: Startguthaben, Punkte pro Nachricht, Kosten und Gewinne. Bleibt dauerhaft gespeichert.",
+  "description_en": "Points for all chat games: welcome bonus, points per message, costs and rewards. Saved permanently."
+}

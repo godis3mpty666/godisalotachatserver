@@ -1,0 +1,79 @@
+{
+  "version": "0.10",
+  "platform": "twitch",
+  "title": {
+    "de": "Twitch verbinden",
+    "en": "Connect Twitch"
+  },
+  "_hinweis": "Vorlage/Dokumentation. Umgesetzt in core/host/static/js/app.js (showTwitch ueber tutorialV2). Bilder: Original-Twitch-Developer-Console (DE/EN ueber Sprach-Cookie im separaten Browser aufgenommen, private Daten vor der Aufnahme per CSS verwischt, Beispielwerte im Formular), offizieller Autorisierungsdialog aus der Twitch-Doku, eigene Plattformen-Karte mit Beispielwerten. Markierungen als HTML-Overlay (marks in Prozent, pos top|bottom|side).",
+  "steps": [
+    {
+      "key": "start",
+      "start": true
+    },
+    {
+      "key": "console",
+      "action": "dashboard",
+      "image": {
+        "de": "assets/twitch/v2_01_apps_list_de.png",
+        "en": "assets/twitch/v2_01_apps_list_en.png"
+      }
+    },
+    {
+      "key": "app",
+      "redirect": true,
+      "copies": [
+        [
+          "Name",
+          "godisalotachat-<4 Ziffern>"
+        ]
+      ],
+      "image": {
+        "de": "assets/twitch/v2_02_register_name_redirect_de.png",
+        "en": "assets/twitch/v2_02_register_name_redirect_en.png"
+      }
+    },
+    {
+      "key": "create",
+      "image": {
+        "de": "assets/twitch/v2_03_register_category_type_create_de.png",
+        "en": "assets/twitch/v2_03_register_category_type_create_en.png"
+      },
+      "tip": "Vertraulich/Confidential waehlen, sonst kein Client-Geheimnis"
+    },
+    {
+      "key": "manage",
+      "image": {
+        "de": "assets/twitch/v2_01_apps_list_de.png",
+        "en": "assets/twitch/v2_01_apps_list_en.png"
+      }
+    },
+    {
+      "key": "credentials",
+      "credentials": true,
+      "image": {
+        "de": "assets/twitch/v2_04_manage_client_id_secret_de.png",
+        "en": "assets/twitch/v2_04_manage_client_id_secret_en.png"
+      },
+      "tip": "Neues Geheimnis macht das bisherige ungueltig"
+    },
+    {
+      "key": "accounts",
+      "accounts": true,
+      "image": {
+        "de": "assets/twitch/v2_05_godisalotachat_twitch_de.png",
+        "en": "assets/twitch/v2_05_godisalotachat_twitch_en.png"
+      }
+    },
+    {
+      "key": "connect",
+      "connect": true,
+      "buttons": [
+        "main",
+        "bot"
+      ],
+      "image": "assets/twitch/v2_06_authorize_dialog.png",
+      "tip": "Fuer den Bot im Dialog 'not you? log out' nutzen oder privates Fenster"
+    }
+  ]
+}

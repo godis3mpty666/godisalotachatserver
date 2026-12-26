@@ -1,0 +1,40 @@
+:root{--box-bg:rgba(13,16,29,.82);--box-radius:16px;--chat-font:Segoe UI;--chat-size:16px;--chat-color:#fff;--chat-live-width:100%}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--chat-color);font-family:var(--chat-font),Arial,sans-serif}
+.desktopBox{position:absolute;background:var(--box-bg);border:1px solid rgba(255,255,255,.16);border-radius:var(--box-radius);box-shadow:0 14px 40px rgba(0,0,0,.35);overflow:hidden}
+#systemInfoPanel{padding:14px 16px;background:rgba(120,31,50,.96);border-color:rgba(255,139,161,.8);overflow:hidden;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+#systemInfoPanel .desktopAlertTitle{margin:0 0 8px;font-size:clamp(16px,2.6vw,22px);line-height:1.15;white-space:normal}
+#systemInfoText{font-size:clamp(13px,2vw,17px);white-space:normal;overflow-wrap:anywhere}
+.editing:after{content:"";position:fixed;right:0;bottom:0;width:28px;height:28px;background:#936cff;clip-path:polygon(100% 0,100% 100%,0 100%)}
+#viewerBar{display:flex;gap:10px;align-items:center;padding:10px;overflow:hidden}
+.viewer{display:flex;align-items:center;gap:7px;min-width:72px;background:transparent;border-radius:10px;padding:7px 10px}
+.viewer.blocked{opacity:1;background:rgba(92,20,30,.78);border:1px solid rgba(255,75,96,.6)}
+.platformIcon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex:none;vertical-align:-3px;margin-right:6px}
+.platformIcon img,.statusIcon{width:18px;height:18px;object-fit:contain;display:block}
+.chatRoleBadge{display:inline-flex;align-items:center;justify-content:center;margin-right:5px;vertical-align:middle}
+.chatRoleBadge img{height:.92em;max-height:.92em;width:auto;object-fit:contain;display:block}
+#spotifyPanel{display:flex;align-items:center;gap:12px;padding:10px 14px;overflow:hidden}
+.spotifyCoverWrap{width:56px;height:56px;flex:none;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.08);box-shadow:0 6px 18px rgba(0,0,0,.24)}
+#spotifyCover{display:block;width:100%;height:100%;object-fit:cover}
+#spotifyCover[src=""]{display:none}
+.spotifyMeta{min-width:0;line-height:1.18}
+.spotifyLabel{color:#1ed760;font-size:12px;font-weight:800;text-transform:uppercase}
+#spotifyTitle{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:calc(var(--chat-size) + 2px);font-weight:850}
+#spotifyArtist{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px;color:#b9c2e2;font-size:calc(var(--chat-size) - 2px)}
+#chatPanel{padding:12px 42px 12px 12px;overflow:hidden;contain:layout paint}
+#desktopMessages{height:100%;width:var(--chat-live-width);max-width:var(--chat-live-width);min-width:0;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.desktopMsg{flex:none;display:block;width:100%;max-width:100%;min-width:0;padding:7px 9px;margin:8px 0;border-radius:8px;background:rgba(255,255,255,.045);font-size:var(--chat-size);line-height:1.35;overflow:hidden;white-space:normal;overflow-wrap:normal;word-break:normal;word-wrap:normal;text-wrap:wrap}
+.desktopAlertTitle{height:30px;padding:10px 12px 0;color:#b9c2e2;font-weight:900;letter-spacing:0;font-size:13px}
+#desktopAlerts{height:calc(100% - 30px);padding:2px 12px 10px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.desktopAlert{flex:none;display:block;width:100%;max-width:100%;min-width:0;padding:6px 8px;margin:5px 0;border-radius:8px;background:rgba(255,255,255,.045);font-size:var(--chat-size);line-height:1.28;overflow:hidden;white-space:normal}
+.desktopMsgUser{font-weight:700;white-space:nowrap;margin-right:6px}
+.desktopMsgText{display:inline;white-space:pre-wrap;overflow-wrap:normal;word-break:normal;word-wrap:normal;hyphens:none}
+.desktopMsgText span{display:inline;white-space:inherit;overflow-wrap:inherit;word-break:inherit}
+.desktopMsg img,.desktopAlert img{max-height:2.18em;width:auto;vertical-align:middle}
+.desktopMsg .chatEmote,.desktopAlert .chatEmote,.desktopAlert .chatGift{display:inline-block;height:2.18em;max-height:2.18em;width:auto;vertical-align:-.42em;object-fit:contain}
+.desktopMsg .platformIcon img{width:18px;height:18px;max-height:none}
+.desktopMsgText{font-family:var(--chat-font),"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;font-variant-emoji:emoji}
+.desktopMsgLongToken{overflow-wrap:anywhere;word-break:break-word}
+.chatLikeHeart{display:inline-block;color:#ff2d55;font-family:Arial,sans-serif;font-weight:900;font-size:1.2em;line-height:1;vertical-align:-.05em}
+#desktopHint{display:none;position:fixed;left:12px;bottom:12px;color:#b9c2e2}
+.editing #desktopHint{display:block}

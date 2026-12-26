@@ -1,0 +1,9 @@
+{
+  "id": "godisautopromo",
+  "name": "godisAutoPromo",
+  "version": "1.3",
+  "entry": "plugin.py",
+  "description": "Erstellt aus einem Gameplay-Bild animierte Hochkant-Videos und postet sie nach deiner Freigabe auf TikTok und YouTube Shorts.",
+  "description_de": "Erstellt aus einem Gameplay-Bild animierte Hochkant-Videos und postet sie nach deiner Freigabe auf TikTok und YouTube Shorts.",
+  "description_en": "Turns a gameplay image into animated vertical videos and posts them to TikTok and YouTube Shorts after your approval."
+}

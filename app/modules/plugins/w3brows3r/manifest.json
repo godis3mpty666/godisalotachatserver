@@ -1,0 +1,9 @@
+{
+  "id": "w3brows3r",
+  "name": "w3bbrows3r",
+  "version": "0.02",
+  "entry": "plugin.py",
+  "description": "Erstellt frei gestaltbare Browserquellen für OBS und Meld und empfängt Plattform-Ereignisse.",
+  "description_de": "Erstellt frei gestaltbare Browserquellen für OBS und Meld und empfängt Plattform-Ereignisse.",
+  "description_en": "Creates fully customizable browser sources for OBS and Meld and receives platform events."
+}

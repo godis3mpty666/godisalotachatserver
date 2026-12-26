@@ -1,0 +1,161 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>botis3mpty</title><link rel="icon" href="/static/img/app.ico"><link rel="stylesheet" href="/static/css/app.css">
+<style>
+html,body{height:100%;overflow-x:hidden}body{overflow-y:auto}.content{max-width:1150px;margin:0 auto;padding:18px 22px 40px}
+.card{padding:14px;margin-bottom:14px}.card h3{margin:0 0 10px}.sub{color:var(--muted);margin-top:4px}
+.kv{display:grid;grid-template-columns:minmax(140px,230px) 1fr;gap:6px 14px;font-size:14px}.kv>div:nth-child(odd){color:var(--muted)}
+.ok{color:#38d39f;font-weight:700}.bad{color:#ff6b6b;font-weight:700}.warn{color:#e8a33d;font-weight:700}
+.btnLine{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--line);border-radius:99px;padding:2px 9px;font-size:12px;cursor:default}
+.chip.on{border-color:#38d39f;color:#38d39f}.chip.miss{border-color:#ff6b6b;color:#ff6b6b}button.chip{cursor:pointer;background:none;color:var(--text)}button.chip.sel{border-color:var(--cyan);color:var(--cyan)}
+.item{border-top:1px solid var(--line);padding:12px 0}.item .meta{font-size:12px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.item .q{margin:6px 0;overflow-wrap:anywhere}.item .cap{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.item textarea{width:100%;box-sizing:border-box;min-height:64px;margin-top:6px}.item .err{font-size:12px;color:#e8a33d;margin-top:4px;overflow-wrap:anywhere}
+.st{font-size:11px;border-radius:6px;padding:1px 7px;border:1px solid var(--line)}
+.st.sent{border-color:#38d39f;color:#38d39f}.st.failed,.st.blocked,.st.unclear{border-color:#ff6b6b;color:#ff6b6b}.st.new,.st.drafting,.st.draft,.st.sending{border-color:var(--cyan);color:var(--cyan)}
+.fRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 14px}.f{display:block;font-size:12px;color:var(--muted)}.f input,.f select,.f textarea{width:100%;box-sizing:border-box;margin-top:3px}.f.wide{grid-column:1/-1}.f textarea{min-height:120px}
+.tool{border-top:1px solid var(--line);padding:10px 0}.tool .d{font-size:12px;color:var(--muted);margin:4px 0}
+.tag{font-size:11px;border-radius:6px;padding:1px 6px;margin-left:6px;border:1px solid var(--line)}.tag.w{border-color:#e8a33d;color:#e8a33d}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;font-size:12px;background:#0006;padding:10px;border-radius:8px}
+textarea.mono{font:12px ui-monospace,monospace;width:100%;box-sizing:border-box;min-height:80px}
+.ev{font-size:12px;border-top:1px solid var(--line);padding:5px 0;overflow-wrap:anywhere}
+.danger{background:#b3261e!important;color:#fff!important;border-color:#b3261e!important}
+main a{color:var(--cyan)}.lbl{font-size:11px;color:var(--muted);margin-right:6px;text-transform:uppercase}
+details>summary{cursor:pointer;font-weight:700;color:var(--cyan)}h4{margin:14px 0 6px}
+</style></head><body><main class="content" data-i18n-skip>
+<h2>botis3mpty</h2><div class="sub" id="subtitle"></div>
+
+<section class="card"><h3 id="hBot"></h3><div id="botLine"></div><div class="stats" id="stats"></div>
+<div class="btnLine"><button id="bMode"></button><button id="bPoll"></button><button id="bStop" class="danger"></button></div><div class="hint" id="botHint"></div></section>
+
+<section class="card"><h3 id="hInbox"></h3><div class="chips" id="filters"></div><div id="inbox"></div></section>
+
+<section class="card"><details id="setFold"><summary id="hSet"></summary><div class="fRow" id="setForm" style="margin-top:12px"></div>
+<div class="btnLine"><button id="bSave"></button></div><div class="hint" id="setHint"></div></details></section>
+
+<section class="card"><details id="connFold"><summary id="hConn"></summary><div class="kv" id="conn" style="margin-top:12px"></div>
+<div class="btnLine"><button id="bConnect"></button><button id="bDiscover"></button><button id="bDisconnect"></button></div><div class="hint" id="connHint"></div></details></section>
+
+<section class="card"><details><summary id="hDiag"></summary>
+<h4 id="hScopes"></h4><div id="scopes"></div><h4 id="hTools"></h4><div id="tools"></div>
+<h4 id="hRun"></h4><div class="hint" id="runHint"></div>
+<label class="f"><span id="lTool"></span><select id="toolSel"></select></label><label class="f"><span id="lArgs"></span><textarea class="mono" id="args">{}</textarea></label>
+<div class="btnLine"><button id="bRun"></button></div><pre id="out" hidden></pre>
+<h4 id="hLog"></h4><div id="events"></div></details></section>
+</main>
+<script>
+const q=id=>document.getElementById(id),R="/api/botis3mpty",EN=window.APP_LANGUAGE==="en",L=(de,en)=>EN?en:de;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const call=(p,o)=>fetch(R+p,Object.assign({cache:"no-store"},o||{})).then(r=>r.json()).catch(()=>({ok:false,error:L("Server nicht erreichbar","Server not reachable")}));
+const post=(p,b)=>call(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b||{})});
+const when=t=>t?new Date(t*1000).toLocaleString(EN?"en-GB":"de-DE"):"-";
+const usd=v=>"$"+Number(v||0).toFixed(4);
+const ST={new:L("neu","new"),drafting:L("KI schreibt","AI writing"),draft:L("bereit zum Senden","ready to send"),sending:L("wird gesendet","sending"),sent:L("gesendet","sent"),failed:L("fehlgeschlagen","failed"),unclear:L("Status unklar","status unclear"),blocked:L("von Moderation gestoppt","stopped by moderation"),skipped:L("KI: keine Antwort","AI: no reply"),ignored:L("ignoriert","ignored"),old:L("Altbestand","backlog")};
+const FILTERS=[["all",L("Alle","All")],["open",L("Offen","Open")],["sent",ST.sent],["problem",L("Probleme","Problems")],["other",L("Übersprungen","Skipped")]];
+let S=null,filter="all";
+/* Meldungen des Servers sind deutsch: in der englischen Ansicht übersetzen */
+const TR=[[/(\d+) Markierungen gefunden, (\d+) neu/,"$1 mentions found, $2 new"],[/^Nur Markierung ohne Frage$/,"Only a mention, no question"],[/^Eigener Kommentar$/,"Own comment"],[/^Keine Video-ID$/,"No video ID"],
+ [/^Aelter als der Start des Bots \(Altbestand\)$/,"Older than the bot's start (backlog)"],[/^KI hat nicht geantwortet.*/,"AI did not reply (no question, inappropriate or unanswerable)"],[/^Moderation: /,"Moderation: "],
+ [/^Von Hand ignoriert$/,"Ignored manually"],[/^Von Hand als gesendet markiert$/,"Marked as sent manually"],[/^Von Hand als nicht gesendet markiert$/,"Marked as not sent manually"],
+ [/^Sendestatus unklar: /,"Send status unclear: "],[/^Server wurde waehrend des Sendens neu gestartet.*/,"Server restarted while sending; please check on TikTok"],[/^TikTok lehnt ab: /,"TikTok refused: "],
+ [/^TikTok nicht erreichbar: /,"TikTok not reachable: "],[/^Monatsbudget erreicht.*/,"Monthly budget reached, no AI request"],[/^Tageslimit erreicht$/,"Daily limit reached"],[/^Abstand zur letzten Antwort: noch (\d+) s$/,"Gap since last reply: $1 s left"],
+ [/^Bot ist aus$/,"Bot is off"],[/^Kein Antworttext$/,"No reply text"],[/^Bereits gesendet.*/,"Already sent or status unclear - not sending again"],[/^Eintrag unbekannt$/,"Unknown entry"],[/^Schon gesendet$/,"Already sent"],[/^Aktion nicht moeglich$/,"Action not possible"],
+ [/^OpenAI-Schluessel fehlt.*/,"OpenAI key missing in the tool's central OpenAI connection"],[/^Nicht mit TikTok verbunden$/,"Not connected to TikTok"],[/^KI$/,"AI is writing"],[/^poll$/,"fetching"]];
+const tr=t=>{t=String(t??"");if(!EN)return t;for(const[re,en]of TR)if(re.test(t))return t.replace(re,en);return t};
+function texts(){
+ document.documentElement.lang=EN?"en":"de";
+ q("subtitle").textContent=L("TikTok-Kommentarassistent: beantwortet Markierungen von @botis3mpty automatisch mit KI","TikTok comment assistant: automatically answers mentions of @botis3mpty with AI");
+ q("hBot").textContent="Bot";q("hInbox").textContent=L("Markierungen","Mentions");q("hSet").textContent=L("Einstellungen","Settings");q("hConn").textContent=L("TikTok-Verbindung","TikTok connection");q("hDiag").textContent=L("Diagnose","Diagnostics");
+ q("bPoll").textContent=L("Jetzt abrufen","Fetch now");q("bStop").textContent=L("Not-Aus","Emergency stop");q("bSave").textContent=L("Speichern","Save");
+ q("bConnect").textContent=L("Mit TikTok verbinden","Connect with TikTok");q("bDiscover").textContent=L("Werkzeugliste neu laden","Reload tool list");q("bDisconnect").textContent=L("Trennen","Disconnect");
+ q("botHint").textContent=L("TikTok liefert Markierungen nicht in Echtzeit; neue können erst nach einiger Zeit (bis zu Stunden) in der Liste auftauchen. Laut TikTok nur bei öffentlichen Beiträgen, Ersteller in Europa ab 18.","TikTok does not deliver mentions in real time; new ones may appear after a while (up to hours). Per TikTok only on public posts, creators in Europe 18+.");
+ q("connHint").textContent=L("Anmeldung mit @botis3mpty. TikTok leitet danach hierher zurück (Login des Tools nötig).","Sign in as @botis3mpty. TikTok then redirects back here (tool login required).");
+ q("hScopes").textContent=L("Rechte","Permissions");q("hTools").textContent=L("Werkzeuge","Tools");q("hRun").textContent=L("Lesetest","Read test");q("hLog").textContent=L("Verlauf (ohne Zugangsdaten)","History (no credentials)");
+ q("lTool").textContent=L("Werkzeug (nur lesende Werkzeuge)","Tool (read-only tools only)");q("lArgs").textContent=L("Eingaben als JSON","Inputs as JSON");q("bRun").textContent=L("Lesend ausführen","Run (read-only)");
+ q("runHint").textContent=L("Nur zur Fehlersuche. Hier ist nur Lesen möglich; geantwortet wird ausschließlich über den Bot.","For troubleshooting only. Read-only here; replies are only sent by the bot.");
+ q("setHint").textContent=L("Kosten werden mit den eingetragenen Preisen geschätzt (bitte bei OpenAI prüfen). Ist das Monatsbudget erreicht, fragt der Bot die KI nicht mehr. Der OpenAI-Schlüssel kommt aus der zentralen OpenAI-Verbindung des Tools.","Costs are estimated with the prices entered (please check at OpenAI). Once the monthly budget is reached, the bot stops asking the AI. The OpenAI key comes from the tool's central OpenAI connection.");
+}
+const FIELDS=[["mode","select","Bot",[["auto",L("an (antwortet automatisch)","on (replies automatically)")],["off",L("aus","off")]]],
+ ["model","text",L("KI-Modell","AI model")],["max_chars","number",L("Antwortlänge max. Zeichen (TikTok max. 1200)","Max reply length in characters (TikTok max 1200)")],
+ ["humor","select",L("Humor","Humour"),[["0",L("nie","never")],["1",L("gelegentlich","occasionally")],["2",L("oft","often")]]],
+ ["daily_limit","number",L("Antworten pro Tag max.","Max replies per day")],["monthly_budget_usd","number",L("Monatsbudget KI (USD)","Monthly AI budget (USD)")],
+ ["poll_minutes","number",L("Markierungen abrufen alle … Minuten","Fetch mentions every … minutes")],["research","select",L("Websuche der KI (kostet extra)","AI web search (extra cost)"),[["false",L("aus","off")],["true",L("an","on")]]],
+ ["send_gap_sec","number",L("Mindestabstand zwischen Antworten (Sek.)","Minimum gap between replies (sec)")],["keep_days","number",L("Einträge löschen nach … Tagen","Delete entries after … days")],
+ ["price_in_per_m","number",L("Preis Eingabe USD / 1 Mio. Tokens","Input price USD / 1M tokens")],["price_out_per_m","number",L("Preis Ausgabe USD / 1 Mio. Tokens","Output price USD / 1M tokens")],
+ ["price_search_per_k","number",L("Preis Websuche USD / 1000 Suchen","Web search price USD / 1000 searches")],
+ ["system_prompt","textarea",L("Systemprompt","System prompt")]];
+function renderSettings(){
+ const f=q("setForm");if(f.dataset.done||f.contains(document.activeElement))return;const c=S.config||{};
+ f.innerHTML=FIELDS.map(([k,t,l,o])=>{const v=c[k];
+  if(t==="select")return `<label class="f">${esc(l)}<select data-k="${k}">${o.map(([ov,ol])=>`<option value="${ov}" ${String(v)===ov?"selected":""}>${esc(ol)}</option>`).join("")}</select></label>`;
+  if(t==="textarea")return `<label class="f wide">${esc(l)}<textarea data-k="${k}">${esc(v)}</textarea></label>`;
+  return `<label class="f">${esc(l)}<input data-k="${k}" type="${t}" step="any" value="${esc(v)}"></label>`}).join("");
+ f.dataset.done="1";
+}
+function group(st){return ["new","drafting","draft","sending"].includes(st)?"open":st==="sent"?"sent":["failed","unclear","blocked"].includes(st)?"problem":"other"}
+function render(){
+ if(!S)return;const c=S.config||{},w=S.worker||{},m=S.month||{},cnt=S.counts||{},on=c.mode==="auto";
+ const lines=[];
+ if(!S.connected)lines.push(`<span class="bad">${L("Nicht mit TikTok verbunden","Not connected to TikTok")}</span>`);
+ else lines.push(on?`<span class="ok">${L("An: beantwortet Markierungen automatisch","On: answering mentions automatically")}</span>`:`<span class="warn">${L("Aus","Off")}</span>`);
+ if(!S.openai_key)lines.push(`<span class="bad">${L("OpenAI-Schlüssel fehlt in der zentralen OpenAI-Verbindung","OpenAI key missing in the central OpenAI connection")}</span>`);
+ if(w.busy)lines.push(`<span class="warn">${esc(tr(w.busy))}</span>`);
+ lines.push(`${L("Letzter Abruf","Last fetch")}: ${esc(when(w.last_poll_at))} · <span class="${w.last_poll_ok===false?"bad":""}">${esc(tr(w.last_poll_msg)||"-")}</span>`);
+ if(on&&S.connected&&w.next_poll_at)lines.push(`${L("Nächster Abruf","Next fetch")}: ${esc(when(w.next_poll_at))}`);
+ q("botLine").innerHTML=lines.join("<br>");
+ const open=(cnt.new||0)+(cnt.drafting||0)+(cnt.draft||0)+(cnt.sending||0),prob=(cnt.failed||0)+(cnt.unclear||0)+(cnt.blocked||0);
+ q("stats").innerHTML=[[S.sent_today+" / "+c.daily_limit,L("heute gesendet","sent today")],[cnt.sent||0,L("gesendet gesamt","sent total")],[open,L("offen","open")],[prob,L("Probleme","problems")],
+  [usd(m.usd)+" / $"+Number(c.monthly_budget_usd||0).toFixed(2),L("KI-Kosten diesen Monat","AI cost this month")],[(m.avg_ms?(m.avg_ms/1000).toFixed(1)+" s":"-"),L("KI-Antwortzeit Ø","AI response time avg")]]
+  .map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+ q("bMode").textContent=on?L("Bot ausschalten","Turn bot off"):L("Bot einschalten","Turn bot on");q("bMode").disabled=!S.connected;q("bPoll").disabled=!S.connected;
+ q("filters").innerHTML=FILTERS.map(([k,l])=>`<button class="chip ${filter===k?"sel":""}" data-f="${k}">${esc(l)}</button>`).join("");
+ renderSettings();renderConn();renderInbox();
+}
+function renderInbox(){
+ const box=q("inbox");
+ if(box.contains(document.activeElement)&&document.activeElement.tagName==="TEXTAREA")return; /* beim Tippen nicht neu zeichnen */
+ const items=(S.items||[]).filter(it=>filter==="all"||group(it.status)===filter);
+ box.innerHTML=items.length?items.map(it=>{
+  const txt=it.final||it.draft||"",passive=["ignored","skipped","old"].includes(it.status),canSend=!passive&&!["sent","sending","unclear"].includes(it.status),ai=it.ai||{};
+  return `<div class="item" data-id="${esc(it.comment_id)}"><div class="meta"><span class="st ${esc(it.status)}">${esc(ST[it.status]||it.status)}</span><span>${esc(it.author||"?")}</span><span>${esc(when(it.created_at||it.found_at))}</span>${it.video_link?`<a href="${esc(it.video_link)}" target="_blank" rel="noopener">${L("Video öffnen","Open video")}</a>`:""}${ai.ms?`<span>${L("KI","AI")} ${(ai.ms/1000).toFixed(1)} s · ${usd(ai.usd)}</span>`:""}</div>
+  <div class="q"><span class="lbl">${L("Kommentar","Comment")}</span>${esc(it.text)}</div>${it.caption?`<div class="cap"><span class="lbl">${L("Video","Video")}</span>${esc(String(it.caption).slice(0,300))}</div>`:""}
+  ${txt||canSend?`<textarea ${canSend?"":"readonly"} data-t maxlength="1200" placeholder="${esc(L("Antwort","Reply"))}">${esc(txt)}</textarea>`:""}
+  ${it.error?`<div class="err">${esc(tr(it.error))}</div>`:""}
+  <div class="btnLine">${canSend?`<button data-a="send">${L("Jetzt senden","Send now")}</button><button data-a="draft">${L("KI-Antwort neu","New AI reply")}</button><button data-a="ignore">${L("Ignorieren","Ignore")}</button>`:""}
+  ${["ignored","skipped","old","failed","blocked"].includes(it.status)?`<button data-a="requeue">${L("Nochmal automatisch","Retry automatically")}</button>`:""}
+  ${it.status==="unclear"?`<button data-a="mark_sent">${L("Ist auf TikTok sichtbar","Is visible on TikTok")}</button><button data-a="mark_unsent">${L("Ist nicht angekommen","Did not arrive")}</button>`:""}</div></div>`}).join(""):`<div class="hint">${L("Noch keine Markierungen.","No mentions yet.")}</div>`;
+}
+function renderConn(){
+ const exp=S.expires_at?(S.expires_at*1000>Date.now()?`<span class="ok">${esc(when(S.expires_at))}</span>`:`<span class="warn">${L("abgelaufen, wird automatisch erneuert","expired, renewed automatically")}</span>`):"-";
+ q("conn").innerHTML=[[L("Status","Status"),S.connected?`<span class="ok">${L("verbunden","connected")}</span>`:`<span class="bad">${L("nicht verbunden","not connected")}</span>`],
+  [L("Zugang gültig bis","Access valid until"),exp],[L("Rückleitung","Redirect"),`<code>${esc(S.redirect_uri)}</code>`],[L("Werkzeuge geprüft","Tools checked"),esc(when(S.tools_checked_at))]]
+  .map(([k,v])=>`<div>${esc(k)}</div><div>${v}</div>`).join("");
+ q("bDisconnect").disabled=!S.connected;q("bDiscover").disabled=!S.connected;
+ const g=new Set(S.granted_scopes||[]);
+ q("scopes").innerHTML=`<div class="chips">${(S.requested_scopes||[]).map(s=>`<span class="chip ${S.connected?(g.has(s)?"on":"miss"):""}">${esc(s)}</span>`).join("")}</div>`;
+ const tools=S.tools||[],td=q("tools").querySelector("details"),wasOpen=td&&td.open;
+ q("tools").innerHTML=tools.length?`<details ${wasOpen?"open":""}><summary class="hint">${L("Alle Werkzeuge","All tools")} (${tools.length})</summary>${tools.map(t=>`<div class="tool"><b>${esc(t.name)}</b>${t.write?`<span class="tag w">${L("schreibt","writes")}</span>`:""}<div class="d">${esc(t.description)}</div></div>`).join("")}</details>`:`<div class="hint">-</div>`;
+ const ro=tools.filter(t=>!t.write),cur=q("toolSel").value;
+ if(document.activeElement!==q("toolSel")){q("toolSel").innerHTML=ro.map(t=>`<option value="${esc(t.name)}">${esc(t.name)}</option>`).join("");if(cur&&ro.some(t=>t.name===cur))q("toolSel").value=cur;}
+ q("bRun").disabled=!S.connected||!ro.length;
+ q("events").innerHTML=(S.events||[]).slice().reverse().map(e=>`<div class="ev"><span class="${e.ok?"ok":"bad"}">${e.ok?"✓":"✗"}</span> ${esc(when(e.at))} · <b>${esc(e.kind)}</b> · ${esc(JSON.stringify(e.detail))}</div>`).join("")||`<div class="hint">-</div>`;
+}
+async function load(){const r=await call("/state");if(r.ok){S=r;render()}}
+const toast=r=>{if(r&&r.ok===false)alert(L("Fehler: ","Error: ")+(typeof r.error==="string"?tr(r.error):JSON.stringify(r.error||r.message)))};
+q("filters").onclick=e=>{const b=e.target.closest("[data-f]");if(b){filter=b.dataset.f;render()}};
+q("inbox").onclick=async e=>{const b=e.target.closest("[data-a]");if(!b)return;const box=b.closest(".item"),id=box.dataset.id,a=b.dataset.a,t=box.querySelector("[data-t]");
+ if(a==="send"&&!confirm(L("Diese Antwort jetzt öffentlich auf TikTok senden?","Send this reply publicly on TikTok now?")))return;
+ b.disabled=true;const r=await post("/item/"+a,{id,text:t?t.value:""});toast(r);if(document.activeElement)document.activeElement.blur();load()};
+q("bMode").onclick=async()=>{toast(await post("/config",{mode:S.config.mode==="auto"?"off":"auto"}));q("setForm").dataset.done="";load()};
+q("bPoll").onclick=async()=>{q("bPoll").disabled=true;q("bPoll").textContent=L("Rufe ab …","Fetching …");const r=await post("/poll");texts();toast(r);load()};
+q("bStop").onclick=async()=>{await post("/stop");q("setForm").dataset.done="";load()};
+q("bSave").onclick=async()=>{const b={};q("setForm").querySelectorAll("[data-k]").forEach(el=>b[el.dataset.k]=el.value);const r=await post("/config",b);toast(r);if(r.ok){q("setForm").dataset.done="";document.activeElement.blur();load()}};
+q("bConnect").onclick=async()=>{const r=await post("/oauth/start");if(r.ok&&r.url)location.href=r.url;else toast(r)};
+q("bDiscover").onclick=async()=>{toast(await post("/discover"));load()};
+q("bDisconnect").onclick=async()=>{if(confirm(L("Verbindung zu TikTok trennen und Zugang widerrufen?","Disconnect from TikTok and revoke access?"))){await post("/disconnect");load()}};
+q("toolSel").onchange=()=>{const t=(S.tools||[]).find(x=>x.name===q("toolSel").value);if(!t)return;const sc=t.inputSchema||{},o={};for(const k of sc.required||[])o[k]="";q("args").value=JSON.stringify(o,null,1)};
+q("bRun").onclick=async()=>{let a;try{a=JSON.parse(q("args").value||"{}")}catch{alert(L("Kein gültiges JSON","Not valid JSON"));return}const r=await post("/tool",{name:q("toolSel").value,args:a});const o=q("out");o.hidden=false;o.textContent=JSON.stringify(r,null,1);load()};
+texts();load();setInterval(load,8000);
+</script></body></html>

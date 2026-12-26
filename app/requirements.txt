@@ -1,0 +1,8 @@
+# Laufzeit-Abhaengigkeiten fuer den Server-Betrieb (Linux).
+# Versionen wie in der erprobten Windows-Umgebung (godischatalotw3b/.venv, Stand 2026-11-30).
+# PyInstaller (nur Windows-EXE) entfaellt hier.
+requests==2.34.2
+TikTokLive==6.6.6
+Pillow==12.3.0
+websockets==16.1.1
+python-xlib==0.33  # echte Maus/Tastatur im virtuellen Bildschirm (TikTok-Login-Ansicht)

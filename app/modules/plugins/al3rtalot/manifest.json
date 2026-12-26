@@ -1,0 +1,9 @@
+﻿{
+  "id": "al3rtalot",
+  "name": "al3rtalot",
+  "version": "0.56",
+  "entry": "plugin.py",
+  "description": "PlattformÃ¼bergreifendes Alert-Plugin fÃ¼r Twitch, TikTok, YouTube und Kick; Kick ist fÃ¼r offizielle Webhook-Eventnamen vorbereitet.",
+  "description_de": "PlattformÃ¼bergreifendes Warnungs-Plugin fÃ¼r Twitch, TikTok, YouTube und Kick.",
+  "description_en": "Cross-platform alert plugin for Twitch, TikTok, YouTube and Kick."
+}

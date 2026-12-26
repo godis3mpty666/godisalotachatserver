@@ -1,0 +1,9 @@
+{
+  "id": "twpointalot",
+  "name": "TWPointalot",
+  "version": "0.1",
+  "entry": "plugin.py",
+  "description": "Twitch-Kanalpunkte: Belohnungen anlegen, bearbeiten, je nach Spiel ein-/ausblenden und Einlösungen an w3bbrows3r und den Chat weitergeben.",
+  "description_de": "Twitch-Kanalpunkte: Belohnungen anlegen, bearbeiten, je nach Spiel ein-/ausblenden und Einlösungen an w3bbrows3r und den Chat weitergeben.",
+  "description_en": "Twitch channel points: create and edit rewards, show/hide them per game and pass redemptions to w3bbrows3r and chat."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "bombalot",
+  "name": "Bombalot",
+  "version": "0.1",
+  "entry": "plugin.py",
+  "description": "Heiße Bombe im Chat: !bomb @name, dann !throw @name, bis sie zufällig explodiert. Animation über w3bbrows3r.",
+  "description_de": "Heiße Bombe im Chat: !bomb @name, dann !throw @name, bis sie zufällig explodiert. Animation über w3bbrows3r.",
+  "description_en": "Hot potato for chat: !bomb @name, then !throw @name until it randomly explodes. Animation via w3bbrows3r."
+}
