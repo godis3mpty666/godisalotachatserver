@@ -1,6 +1,6 @@
 # al3rtalot ver.0.03
 
-`al3rtalot` ist ein plattformübergreifendes Alert-Plugin für das neue webbasierte `godischatalotw3b`/`godisalotachat`-System.
+`al3rtalot` ist ein plattformübergreifendes Alert-Plugin für das neue webbasierte `godisalotachat`-System.
 
 Das Plugin ist bewusst als reines Alert-Auswertungs- und Anzeigeplugin gebaut. Es besitzt keine eigene Login-, OAuth- oder Chat-Verbindungslogik. Plattform-Logins bleiben im Haupttool beziehungsweise in den jeweiligen Plattform-Plugins.
 

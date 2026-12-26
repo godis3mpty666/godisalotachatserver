@@ -11,5 +11,5 @@ If a token became public, revoke it at the platform first (Twitch, YouTube, Kick
 - The first sign-in uses a one-time password or link: one use, valid for 24 hours at most.
 - Passwords are stored as scrypt hashes, session cookies only as hashes.
 - Five failed sign-ins lock an address for 15 minutes.
-- Platform tokens are stored unencrypted in `/opt/godischatalot/data`, readable only by the service user and root.
+- Platform tokens are stored unencrypted in `/opt/godisalotachat/data`, readable only by the service user and root.
 - Overlay links work without signing in. Whoever has one can view and change your overlay pages.

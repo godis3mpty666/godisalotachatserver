@@ -2027,3 +2027,59 @@ body .pfCard .btnLine > .btn.devBtn:not(#_):hover{color:var(--cyan);text-shadow:
 .tutV2 .tutorialImageFrame.tutTall .tutShot img{max-height:470px}
 .tutLightbox.tutDark .tutShot{background:#070914}
 .tutConnectRow{margin-top:6px;gap:10px}
+
+
+/* Helles Design: Texte und Flaechen, die fest fuer dunkel eingestellt waren */
+:root[data-color-scheme="light"] .top h2,
+:root[data-color-scheme="light"] .statusText,
+:root[data-color-scheme="light"] .urlMini b,
+:root[data-color-scheme="light"] .platformSubBox > b,
+:root[data-color-scheme="light"] .tutorialPlatformCard b,
+:root[data-color-scheme="light"] .tutorialPlatformCard.coming b,
+:root[data-color-scheme="light"] .settingsBool span,
+:root[data-color-scheme="light"] .settingsFieldTitle,
+:root[data-color-scheme="light"] .pluginSearch span,
+:root[data-color-scheme="light"] .pluginGlyph b,
+:root[data-color-scheme="light"] .templatePreview b,
+:root[data-color-scheme="light"] .tagChip,
+:root[data-color-scheme="light"] .testerEntry,
+:root[data-color-scheme="light"] #sevenDaysPlayers .sevenPlayerUrls > summary b,
+:root[data-color-scheme="light"] .pluginSettingsTabBtn.active,
+:root[data-color-scheme="light"] .triggerFolderHeader input,
+:root[data-color-scheme="light"] .ruleUngroupDrop.dragOver,
+:root[data-color-scheme="light"] .nav a:hover,
+:root[data-color-scheme="light"] .creditsLinks a:hover{color:var(--text)}
+:root[data-color-scheme="light"] .hint,
+:root[data-color-scheme="light"] .label,
+:root[data-color-scheme="light"] .tutorialPlatformCard small,
+:root[data-color-scheme="light"] .pluginEnabled.off,
+:root[data-color-scheme="light"] .pluginStatusText,
+:root[data-color-scheme="light"] .easysliderButtonMeta small,
+:root[data-color-scheme="light"] .languagePicker{color:var(--muted)}
+:root[data-color-scheme="light"] .pluginStats div,
+:root[data-color-scheme="light"] .pluginStatusLine,
+:root[data-color-scheme="light"] .settingsBool,
+:root[data-color-scheme="light"] .settingsTagListField,
+:root[data-color-scheme="light"] .settingsTemplateField,
+:root[data-color-scheme="light"] .easysliderButtonRow,
+:root[data-color-scheme="light"] .msg,
+:root[data-color-scheme="light"] .timerRow,
+:root[data-color-scheme="light"] .ruleRow,
+:root[data-color-scheme="light"] .ruleRow:hover,
+:root[data-color-scheme="light"] .alertPlatformToggles label,
+:root[data-color-scheme="light"] .integrationFlow,
+:root[data-color-scheme="light"] .testerEntry,
+:root[data-color-scheme="light"] .pill,
+:root[data-color-scheme="light"] .languagePicker,
+:root[data-color-scheme="light"] .tutorialLayout,
+:root[data-color-scheme="light"] .tutorialSteps,
+:root[data-color-scheme="light"] .tutorialStep,
+:root[data-color-scheme="light"] .tutorialImageFrame,
+:root[data-color-scheme="light"] .triggerFolderHeader input,
+:root[data-color-scheme="light"] #sevenDaysPlayers .sevenPlayerUrls,
+:root[data-color-scheme="light"] .languagePicker select{background-color:#fff;background-image:none;border-color:var(--line)}
+:root[data-color-scheme="light"] .tutorialStep,
+:root[data-color-scheme="light"] .pill{color:var(--text)}
+:root[data-color-scheme="light"] .warnBox{color:#6b4300}
+:root[data-color-scheme="light"] .shutdownBtn{color:#a3264a}
+:root[data-color-scheme="light"] .pluginSettingsTabs .pluginSettingsTabBtn.active{color:#05374a !important}

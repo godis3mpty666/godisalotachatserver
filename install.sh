@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# GodIsChatALot - installer / updater for Debian and Ubuntu.
+# godisalotachat - installer / updater for Debian and Ubuntu.
 #   sudo bash install.sh                        asks for address and user name
 #   sudo bash install.sh --help                 all options
 set -Eeuo pipefail
 
-DIR=/opt/godischatalot
-SVC=godischatalot
-SVC_USER=godischatalot
+DIR=/opt/godisalotachat
+SVC=godisalotachat
+SVC_USER=godisalotachat
 UNIT=/etc/systemd/system/$SVC.service
 NGX=/etc/nginx/conf.d/$SVC.conf
 CLI=/usr/local/bin/$SVC
@@ -65,7 +65,7 @@ if [ -f "$UNIT" ] && ! grep -q "^WorkingDirectory=$DIR$" "$UNIT"; then
   die "Es gibt schon einen anderen Dienst $SVC ($UNIT). Abbruch, nichts geaendert." \
       "Another service named $SVC already exists ($UNIT). Stopped, nothing changed."
 fi
-if [ -e "$DIR" ] && [ ! -f "$DIR/.installed-by-godischatalot" ]; then
+if [ -e "$DIR" ] && [ ! -f "$DIR/.installed-by-godisalotachat" ]; then
   die "$DIR existiert schon und stammt nicht von diesem Installer. Abbruch." \
       "$DIR already exists and was not created by this installer. Stopped."
 fi
@@ -97,7 +97,7 @@ ask() { # ask VAR "de" "en" default
 
 ADDRESS_RE='^((https?)://)?([A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?)(:([0-9]{1,5}))?((/[A-Za-z0-9._~-]+)*)/?$'
 NAME_RE='^[a-zA-Z0-9_.-]{2,32}$'
-ENVF="$DIR/deploy/godischatalot.env"
+ENVF="$DIR/deploy/godisalotachat.env"
 envget() { sed -n "s/^$1=//p" "$ENVF" 2>/dev/null | head -n1; }
 if [ -z "$ADDRESS" ] && [ -f "$ENVF" ]; then
   ADDRESS="$(envget GCA_PUBLIC_ORIGIN)$(envget GCA_BASE_PATH)"
@@ -188,8 +188,8 @@ fi
 step "Dateien nach $DIR kopieren" "Copying files to $DIR"
 id "$SVC_USER" >/dev/null 2>&1 || useradd --system --user-group --home-dir "$DIR/data/home" --no-create-home --shell /usr/sbin/nologin "$SVC_USER"
 install -d -m 755 "$DIR" "$DIR/deploy"
-touch "$DIR/.installed-by-godischatalot"
-rsync -r --delete --chmod=D755,F644 --exclude=/data/ --exclude=/deploy/ --exclude=/.venv/ --exclude=/.installed-by-godischatalot "$SRC/" "$DIR/"
+touch "$DIR/.installed-by-godisalotachat"
+rsync -r --delete --chmod=D755,F644 --exclude=/data/ --exclude=/deploy/ --exclude=/.venv/ --exclude=/.installed-by-godisalotachat "$SRC/" "$DIR/"
 install -d -m 700 -o "$SVC_USER" -g "$SVC_USER" "$DIR/data" "$DIR/data/home"
 install -m 644 "$SRC/data/__init__.py" "$SRC/data/paths.py" "$DIR/data/"
 [ -x "$DIR/.venv/bin/python" ] && "$DIR/.venv/bin/python" -c '' 2>/dev/null || { rm -rf "$DIR/.venv"; python3 -m venv "$DIR/.venv"; }
@@ -213,7 +213,7 @@ chmod 644 "$ENVF"
 
 cat > "$UNIT" <<EOF
 [Unit]
-Description=GodIsChatALot
+Description=godisalotachat
 After=network-online.target
 Wants=network-online.target
 
@@ -239,8 +239,8 @@ EOF
 
 cat > "$CLI" <<EOF
 #!/bin/sh
-# Account and device commands: sudo godischatalot --help
-[ "\$(id -u)" = 0 ] || { echo "sudo godischatalot ..." >&2; exit 1; }
+# Account and device commands: sudo godisalotachat --help
+[ "\$(id -u)" = 0 ] || { echo "sudo godisalotachat ..." >&2; exit 1; }
 cd $DIR && exec runuser -u $SVC_USER -- env HOME=$DIR/data/home PYTHONDONTWRITEBYTECODE=1 $DIR/.venv/bin/python run_server.py "\$@"
 EOF
 chmod 755 "$CLI"
@@ -248,8 +248,8 @@ chmod 755 "$CLI"
 # Ubuntu 23.10+ may block Chrome's sandbox for service users.
 if [ "$BROWSER" = 1 ] && [ -x /opt/google/chrome/chrome ] && [ -d /etc/apparmor.d/abi ] && command -v apparmor_parser >/dev/null; then
   if ! runuser -u "$SVC_USER" -- env HOME="$DIR/data/home" timeout 40 google-chrome --headless --disable-gpu --dump-dom about:blank >/dev/null 2>&1; then
-    printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile godischatalot-chrome /opt/google/chrome/chrome flags=(unconfined) {\n  userns,\n}\n' > /etc/apparmor.d/godischatalot-chrome
-    apparmor_parser -r /etc/apparmor.d/godischatalot-chrome || { rm -f /etc/apparmor.d/godischatalot-chrome; warn "Chrome-Sandbox nicht verfuegbar, TikTok-Anmeldung geht evtl. nicht." "Chrome sandbox not available, TikTok login may not work."; }
+    printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile godisalotachat-chrome /opt/google/chrome/chrome flags=(unconfined) {\n  userns,\n}\n' > /etc/apparmor.d/godisalotachat-chrome
+    apparmor_parser -r /etc/apparmor.d/godisalotachat-chrome || { rm -f /etc/apparmor.d/godisalotachat-chrome; warn "Chrome-Sandbox nicht verfuegbar, TikTok-Anmeldung geht evtl. nicht." "Chrome sandbox not available, TikTok login may not work."; }
   fi
 fi
 
@@ -297,7 +297,7 @@ if [ "$NGINX" = 1 ]; then
   V6=""; V6S=""; [ -s /proc/net/if_inet6 ] && { V6="listen [::]:80;"; V6S="listen [::]:443 ssl;"; }
   CERT=/etc/letsencrypt/live/$HOST
   write80() { cat <<EOF
-# Written by GodIsChatALot install.sh
+# Written by godisalotachat install.sh
 server {
     listen 80; $V6
     server_name $HOST;
@@ -359,8 +359,8 @@ if [ $HAS_USER = 0 ]; then
   L "  Einmal-Passwort: $(get PASSWORD)" "  One-time password: $(get PASSWORD)"
   L "  oder direkt:    $(get LINK)" "  or directly:       $(get LINK)"
   echo
-  L "Danach legst du dein eigenes Passwort fest. Abgebrochen oder abgelaufen? sudo godischatalot first-login $ADMIN" \
-    "You then choose your own password. Interrupted or expired? sudo godischatalot first-login $ADMIN"
+  L "Danach legst du dein eigenes Passwort fest. Abgebrochen oder abgelaufen? sudo godisalotachat first-login $ADMIN" \
+    "You then choose your own password. Interrupted or expired? sudo godisalotachat first-login $ADMIN"
 else
   L "Dein Konto und deine Daten sind unveraendert." "Your account and your data are unchanged."
 fi

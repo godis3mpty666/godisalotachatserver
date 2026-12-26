@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-"""Soundalot - Soundboard fuer GodIsChatALot (Nachfolger von SoundboardPortable).
+"""Soundalot - Soundboard fuer godisalotachat (Nachfolger von SoundboardPortable).
 
 Der Server verwaltet die Sounds und entscheidet, WANN etwas spielt. Abgespielt wird auf dem
 Gaming-PC vom Soundalot-Agenten (soundalot_agent.pyw): Ausgabe auf ein waehlbares Geraet

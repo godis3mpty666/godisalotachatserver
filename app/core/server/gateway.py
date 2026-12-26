@@ -99,7 +99,7 @@ var Au=window.Audio;if(Au){window.Audio=function(u){return u===undefined?new Au(
 
 
 LOGIN_PAGE = """<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GodIsChatALot Anmeldung</title><link rel="icon" href="{base}/static/img/app.ico">
+<title>godisalotachat Anmeldung</title><link rel="icon" href="{base}/static/img/app.ico">
 <style>
 :root{{--bg:#0f1115;--card:#181b22;--fg:#e8eaf0;--muted:#9aa3b2;--accent:#8b5cf6;--err:#f87171;--line:#2a2f3a}}
 @media (prefers-color-scheme: light){{:root{{--bg:#f4f5f8;--card:#fff;--fg:#151821;--muted:#5b6472;--line:#dfe3ea}}}}
@@ -111,7 +111,7 @@ button{{margin-top:20px;width:100%;padding:11px;border:0;border-radius:8px;backg
 .err{{color:var(--err);margin-top:14px;min-height:1.5em}}
 </style></head><body><form method="post" action="{base}/_gca/login">
 <img src="{base}/static/img/app.png" alt="" width="48" height="48" style="border-radius:10px">
-<h1>GodIsChatALot</h1><p>Bitte anmelden</p>
+<h1>godisalotachat</h1><p>Bitte anmelden</p>
 <input type="hidden" name="next" value="{next}">
 <label for="u">Benutzername</label><input id="u" name="username" autocomplete="username" required autofocus>
 <label for="p">Passwort</label><input id="p" name="password" type="password" autocomplete="current-password" required>
@@ -119,7 +119,7 @@ button{{margin-top:20px;width:100%;padding:11px;border:0;border-radius:8px;backg
 
 
 SETUP_PAGE = """<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GodIsChatALot Konto</title><link rel="icon" href="{base}/static/img/app.ico">
+<title>godisalotachat Konto</title><link rel="icon" href="{base}/static/img/app.ico">
 <style>
 :root{{--bg:#0f1115;--card:#181b22;--fg:#e8eaf0;--muted:#9aa3b2;--accent:#8b5cf6;--err:#f87171;--line:#2a2f3a}}
 @media (prefers-color-scheme: light){{:root{{--bg:#f4f5f8;--card:#fff;--fg:#151821;--muted:#5b6472;--line:#dfe3ea}}}}

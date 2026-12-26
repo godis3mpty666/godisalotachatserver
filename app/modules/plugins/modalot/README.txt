@@ -1,6 +1,6 @@
 modalot ver. 0.06
 
-Standalone Moderation Plugin fuer godischatalotw3b.
+Standalone Moderation Plugin fuer godisalotachat.
 
 Neu in dieser Version:
 - Pro Plattform eigener anklickbarer Reiter in den Plugin-Settings.

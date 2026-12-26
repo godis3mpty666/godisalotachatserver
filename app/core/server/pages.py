@@ -19,7 +19,7 @@ T = {
         "help_pc_h": "Am Gaming-PC (am einfachsten)",
         "help_pc": "Dein Gaming-PC ist fest mit deinem Konto verknuepft und meldet das Dashboard automatisch an (z. B. ueber den 3asyslid3r). Dort oben rechts auf \"Konto\" klicken und ein neues Passwort festlegen – ohne altes Passwort.",
         "help_link_h": "Mit einem Einrichtungslink",
-        "help_link": "Auf dem Server: sudo godischatalot setup-link <name>. Der Link gilt 24 Stunden und nur einmal.",
+        "help_link": "Auf dem Server: sudo godisalotachat setup-link <name>. Der Link gilt 24 Stunden und nur einmal.",
         "back_login": "Zurueck zur Anmeldung",
         "account_title": "Konto", "account_sub": "Angemeldet als",
         "old_pw": "Aktuelles Passwort", "change_btn": "Passwort speichern",
@@ -49,7 +49,7 @@ T = {
         "help_pc_h": "On the gaming PC (easiest)",
         "help_pc": "Your gaming PC is linked to your account and signs the dashboard in automatically (e.g. via the 3asyslid3r). Click \"Account\" at the top right and set a new password – no old password needed.",
         "help_link_h": "With a setup link",
-        "help_link": "On the server: sudo godischatalot setup-link <name>. The link is valid for 24 hours and works once.",
+        "help_link": "On the server: sudo godisalotachat setup-link <name>. The link is valid for 24 hours and works once.",
         "back_login": "Back to sign in",
         "account_title": "Account", "account_sub": "Signed in as",
         "old_pw": "Current password", "change_btn": "Save password",
@@ -96,14 +96,14 @@ def _shell(lang: str, base: str, title: str, inner: str, self_path: str) -> str:
         return f'<a{cls} href="{html.escape(self_path)}{sep}lang={code}" hreflang="{code}">{label}</a>'
     toggle = f'<div class="lang">{lang_link("de", "Deutsch")} | {lang_link("en", "English")}</div>'
     return (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>GodIsChatALot – {html.escape(title)}</title><link rel="icon" href="{html.escape(base)}/static/img/app.ico"><style>{CSS}</style></head>'
+            f'<title>godisalotachat – {html.escape(title)}</title><link rel="icon" href="{html.escape(base)}/static/img/app.ico"><style>{CSS}</style></head>'
             f'<body><div class="card"><div class="top"><img src="{html.escape(base)}/static/img/app.png" alt="" width="44" height="44" style="border-radius:10px">{toggle}</div>'
             f'{inner}</div></body></html>')
 
 
 def login_html(lang: str, base: str, next_path: str, error: str, self_path: str) -> str:
     e = html.escape
-    inner = (f'<form method="post" action="{e(base)}/_gca/login"><h1>GodIsChatALot</h1><p>{e(tr(lang, "login_sub"))}</p>'
+    inner = (f'<form method="post" action="{e(base)}/_gca/login"><h1>godisalotachat</h1><p>{e(tr(lang, "login_sub"))}</p>'
              f'<input type="hidden" name="next" value="{e(next_path)}">'
              f'<label for="u">{e(tr(lang, "username"))}</label><input id="u" name="username" autocomplete="username" required autofocus>'
              f'<label for="p">{e(tr(lang, "password"))}</label><input id="p" name="password" type="password" autocomplete="current-password" required>'

@@ -29,7 +29,7 @@ def _ports(raw: str) -> tuple[int, ...]:
 
 
 def load_env_file(path: Path) -> None:
-    """deploy/godischatalot.env einlesen, damit Befehle im Terminal dieselbe Adresse kennen wie der Dienst.
+    """deploy/godisalotachat.env einlesen, damit Befehle im Terminal dieselbe Adresse kennen wie der Dienst.
     Bereits gesetzte Umgebungsvariablen haben Vorrang."""
     try:
         lines = Path(path).read_text(encoding="utf-8").splitlines()

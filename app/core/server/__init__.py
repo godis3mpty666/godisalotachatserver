@@ -1,1 +1,1 @@
-"""Server-Betrieb (Linux, Mehrgeraete-Zugriff, Login) fuer GodIsChatALot."""
+"""Server-Betrieb (Linux, Mehrgeraete-Zugriff, Login) fuer godisalotachat."""

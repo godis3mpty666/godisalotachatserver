@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-"""TWPointalot - Twitch-Kanalpunkte fuer GodIsChatALot.
+"""TWPointalot - Twitch-Kanalpunkte fuer godisalotachat.
 
 - liest alle Kanalpunkte-Belohnungen (auch die im Twitch-Dashboard angelegten)
 - legt eigene Belohnungen an, bearbeitet und loescht sie (nur app-eigene, Twitch-Regel)

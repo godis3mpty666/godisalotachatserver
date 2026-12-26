@@ -2,7 +2,7 @@
   "id": "7d2d-w3bsock3t",
   "name": "7d2d-w3bsock3t",
   "version": "0.22",
-  "description": "EmpfÃ¤ngt die neun dokumentierten 7 Days to Die WebSocket-Events und speichert sie getrennt pro Spieler und Event.",
-  "description_de": "EmpfÃ¤ngt die neun dokumentierten 7 Days to Die WebSocket-Events und speichert sie getrennt pro Spieler und Event.",
+  "description": "Empfängt die neun dokumentierten 7 Days to Die WebSocket-Events und speichert sie getrennt pro Spieler und Event.",
+  "description_de": "Empfängt die neun dokumentierten 7 Days to Die WebSocket-Events und speichert sie getrennt pro Spieler und Event.",
   "description_en": "Receives the nine documented 7 Days to Die WebSocket events and stores them separately per player and event."
 }

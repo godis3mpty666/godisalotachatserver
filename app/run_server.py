@@ -1,4 +1,4 @@
-"""Server-Start und Verwaltung fuer GodIsChatALot (Linux).
+"""Server-Start und Verwaltung fuer godisalotachat (Linux).
 
 Befehle:
   python run_server.py serve                 App + Login-Gateway starten
@@ -32,7 +32,7 @@ os.environ.setdefault("GCA_SERVER_MODE", "1")
 from core.server.auth import AuthStore  # noqa: E402
 from core.server.config import load_config, load_env_file, server_data_dir  # noqa: E402
 
-load_env_file(ROOT / "deploy" / "godischatalot.env")
+load_env_file(ROOT / "deploy" / "godisalotachat.env")
 
 
 def _store() -> AuthStore:

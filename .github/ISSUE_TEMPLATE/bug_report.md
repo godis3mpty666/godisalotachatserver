@@ -15,4 +15,4 @@ about: Something does not work
 **System** (for example Ubuntu 24.04, or WSL):
 **Installed with** localhost, IP or domain:
 
-**Log** (`sudo journalctl -u godischatalot -n 50 --no-pager`, check it for private data first):
+**Log** (`sudo journalctl -u godisalotachat -n 50 --no-pager`, check it for private data first):
